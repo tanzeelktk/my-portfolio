@@ -1,0 +1,147 @@
+.services-container {
+  width: 100%;
+  background-color: #f8f8f8;
+}
+
+.services-container-wraper {
+  padding: 50px 0;
+  width: 80%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.services-main-heading {
+  background-color: #14b789;
+  width: 70%;
+  color: white;
+  border-radius: 10px;
+}
+
+.services-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 0 50px;
+}
+
+.card {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 40px 150px 40px;
+  border: 2px solid white;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card-divider {
+  height: 0.1px;
+  background: #ccc;
+  width: 100%;
+}
+
+.service-card-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-card-title {
+  text-align: left;
+}
+
+.service-card-description {
+  font-size: 12px;
+  text-align: left;
+}
+
+.service-cards-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 30px;
+}
+
+.service-cards-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.service-icon {
+  color: #404040;
+  transform: rotate(-45deg);
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 50px 40px;
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: #14b789;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover .service-icon {
+  background-color: #14b789;
+  color: white;
+}
+
+.service-card-price{
+  background-color: #4c5593;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.service-card-price::after{
+  position: absolute;
+  top: -15px;
+  content: "";
+  width: 50%;
+  height: 100%;
+  border-radius: 100%;
+  background-color: #14b789;
+  transition: all 0.3s ease;
+}
+
+.card:hover .service-card-price{
+  background-color: #14b789;
+}
+.card:hover .service-card-price::after{
+  background-color: #4c5593;
+}
+
+.service-card-button{
+  background-color: white;
+  border: 2px solid #ccc;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.service-card-button:hover{
+  background-color: #14b789;
+  cursor: pointer;
+  border-color: #14b789;
+  color: white;
+}
+
+.service-card-button:focus{
+  outline: none;
+}

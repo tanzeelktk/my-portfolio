@@ -1,0 +1,103 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  background-color: #535da1;
+  overflow: hidden;
+}
+.wave-bg {
+  position: absolute;
+  bottom: -15%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  z-index: 2;
+  align-items: center;
+  padding: 0 10%;
+  gap: 150px;
+  height: 100%;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-left .hero-intro {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-intro .hero-avatar {
+  position: relative;
+  height: 80px;
+  width: 80px;
+}
+.hero-avatar img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+.hero-greeting {
+  background-color: white;
+  padding: 5px 20px;
+  border-radius: 50px;
+}
+
+.hero-title {
+  background-color: white;
+  padding: 5px 20px;
+  border-radius: 50px;
+  color: #14b789;
+}
+.hero-btn {
+  align-self: flex-start;
+  background-color: #535da1;
+  color: white;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size:large;
+  border: none;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+cursor: pointer;
+}
+
+.hero-btn:hover {
+  color: white;
+  background-color: #14b789;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-rigth{
+}
+
+.hero-right-avatar {
+  height: 300px;
+  width: 300px;
+  background-color: white;
+  border-radius: 100%;
+  position: relative;
+}
+.hero-right-avatar img {
+  width: 150%;
+  height: 150%;
+  object-fit: contain;
+  position: absolute;
+top: -5%;
+left: -5%;
+transform: translateX(-5%);
+transform: translateY(-5%);
+}

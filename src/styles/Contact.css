@@ -1,0 +1,121 @@
+.contact-container{
+    width: 100%;
+    background-color: #f8f8f8;
+    padding: 80px 0;
+}
+
+.contact-container-wraper{
+    width: 80%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+}
+
+.contact-header{
+    background-color: #14b789;
+    width: 50%;
+    color: white;
+    padding: 20px 0;
+    border-radius: 10px;
+    margin: 0 auto 0 20px;
+}
+
+.contact-content{
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.contact-info{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-info div{
+    text-align: left;
+}
+
+.contact-info div label{
+    font-weight: 600;
+}
+
+.social-links{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-social-btn{
+    display: flex;
+    gap: 5px;
+}
+
+.social-btn{
+    padding: 5px;
+    border-radius: 100%;
+    color: #404040;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.social-btn:hover{
+    background-color: #14b789;
+    color: white;
+}
+
+.contact-form form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form form div{
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+
+.btn-project{
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+}
+
+.contact-form form div input{
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 2px;
+}
+.contact-form form div input:focus{
+    outline: none;
+}
+.contact-form form textarea{
+     border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 2px;
+}
+
+.contact-form form textarea:focus{
+    outline: none;
+}
+
+.btn-send{
+    margin-left: auto;
+    background-color: #14b789;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+.btn-send:hover{
+    background-color: #4c5593;
+}
