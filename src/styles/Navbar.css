@@ -5,14 +5,15 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 999;
-
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-
   padding: 5px 25px;
   border-radius: 15px;
   transition: all 0.3s ease;
+}
+
+.nav-main {
+  display: flex;
+  justify-content: space-between;
 }
 
 .nav-left {
@@ -23,6 +24,7 @@
 
 .nav-left h2 {
   color: white;
+  font-size: 2rem;
 }
 .navbar {
   display: flex;
@@ -38,7 +40,7 @@
 
 .list-icon {
   color: white;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 250;
   cursor: pointer;
   transition: 0.3s;
@@ -72,27 +74,74 @@
 }
 
 .phone-btn {
-  height: 35px;
-  width: 35px;
+  height: 5vh;
+  width: 5vh;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-
 .phone-number {
-  padding: 5px 10px;
+  padding: 10px 15px;
   color: white;
   font-weight: 600;
   text-decoration: none;
   border: 2px solid white;
   border-radius: 30px;
   transition: all 0.3s ease;
+  font-size: 1.2rem;
 }
 
 .phone-number:hover {
   cursor: pointer;
   background-color: white;
   color: #14b789;
+}
+
+.menu-icon {
+  display: none;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu{
+  overflow: hidden;
+  display: none;
+  padding: 10px 0;
+  transition: all 0.3s ease;
+}
+.mobile-menu nav ul{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.mobile-menu nav ul li {
+  list-style: none;
+}
+.mobile-menu nav ul li a{
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+
+@media (max-width: 992px) {
+  .nav-container {
+    width: 90%;
+    background-color: white;
+  }
+  .menu-icon {
+    display: block;
+  }
+  .navbar {
+    display: none;
+  }
+  .phone-btn {
+    background-color: #14b789;
+    color: white;
+  }
+  .mobile-menu{
+    display: block;
+  }
 }

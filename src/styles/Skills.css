@@ -11,10 +11,14 @@
 }
 .skills-heading {
   background-color: #14b789;
-  width: 70%;
+  width: 50%;
+  padding: 10px;
   margin: auto;
   color: white;
   border-radius: 10px;
+}
+.skills-heading h1{
+  font-size: 2rem;
 }
 
 .skills-cards-container{
@@ -52,5 +56,19 @@
 }
 
 .skills-card p{
-    font-size: 12px;
+    font-size: 1rem;
+}
+
+@media (max-width:992px) {
+   .skills-cards-container{
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+  }
+}
+
+@media (max-width:600px) {
+  .skills-cards-container{
+    grid-template-columns: 1fr;
+    justify-content: center;
+  }
 }

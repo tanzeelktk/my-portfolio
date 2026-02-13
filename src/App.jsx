@@ -4,7 +4,7 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import './styles/Navbar.css'
 import HeroSection from './components/sections/HeroSection'
-import { PhoneCall } from 'lucide-react'
+import { Menu, PhoneCall, X } from 'lucide-react'
 import AboutSection from './components/sections/AboutSection'
 import Skills from './components/sections/Skills.jsx'
 import OurServices from './components/sections/OurServices.jsx'
@@ -19,6 +19,8 @@ function App() {
   const [hoverIndex, setHoverIndex] = useState(null)
   const [btnNumerHover, setBtnNumberHover] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [mobileScreen, setMobileScreen] = useState(false)
+  const [openMenu, setOpenMenu] = useState(false)
 
   const links = [
     { name: 'Home', id: '#home' },
@@ -60,11 +62,24 @@ function App() {
     return () => observer.disconnect();
   }
 
+  const handleScreen = () => {
+
+    if (window.innerWidth < 992) {
+      setMobileScreen(true)
+    }
+    else {
+      setMobileScreen(false)
+    }
+  }
+
   useEffect(() => {
     scrollSpyFuntion()
+    handleScreen()
     window.addEventListener('scroll', changeNavBar)
+    window.addEventListener('resize', handleScreen)
     return () => {
       window.removeEventListener("scroll", changeNavBar);
+      window.removeEventListener('resize', handleScreen)
     };
   }, [])
 
@@ -72,53 +87,93 @@ function App() {
 
   return (
     <>
-      <section className='nav-container' style={{ backgroundColor: sticky ? 'white' : '' }}>
-        <div className='nav-left'>
-          <h2 style={{ color: sticky ? '#484848' : 'white' }}>WebDev</h2>
-          <nav className='navbar'>
-            <ul className='nav-list'>
+      <section className='nav-container' style={{ backgroundColor: sticky ? 'white' : '', boxShadow: sticky ? '0px 8px 20px rgba(0, 0, 0, 0.2)' : '' }}>
+        <div className='nav-main'>
+          <button className='menu-icon' onClick={() => setOpenMenu(!openMenu)}>
+            {
+              openMenu ? <X /> : <Menu />
+            }
+
+          </button>
+          <div className='nav-left'>
+            <h2 style={{ color: (sticky || mobileScreen) ? '#484848' : 'white' }}>WebDev</h2>
+            <nav className='navbar'>
+              <ul className='nav-list'>
+                {
+                  links && links.map((link, index) => {
+                    return (
+                      <a
+                        href={link.id}
+                        onMouseOver={() => setHoverIndex(index)}
+                        onMouseLeave={() => setHoverIndex(null)}
+                        className='list-icon'
+                        key={index}
+                        style={{
+                          color: (() => {
+                            if (sticky) {
+                              return hoverIndex === index || activeSection === link.name.toLowerCase()
+                                ? "#14b789"
+                                : "#484848";
+                            } else {
+                              return activeSection === link.name.toLowerCase() || hoverIndex === index ? "#14b789" : "white";
+                            }
+                          })()
+                        }}>
+                        {link.name}
+                      </a>
+                    )
+                  })
+                }
+              </ul>
+            </nav>
+          </div>
+          <div className='nav-right'>
+            <div className='phone-btn' style={{
+              backgroundColor: (sticky || mobileScreen) ? '#14b789' : 'white',
+              color: (sticky || mobileScreen) ? 'white' : '#484848'
+            }}><PhoneCall size={15} strokeWidth={1.5} /></div>
+            <a
+              className='phone-number'
+              onMouseOver={() => setBtnNumberHover(true)}
+              onMouseLeave={() => setBtnNumberHover(false)}
+              style={{
+                backgroundColor: (sticky || mobileScreen) && (btnNumerHover ? '#14b789' : ''),
+                color: (sticky || mobileScreen) && (btnNumerHover ? 'white' : '#14b789'),
+                borderColor: (sticky || mobileScreen) && '#14b789'
+              }}>
+              0312-3274630
+            </a>
+          </div>
+        </div>
+
+        <div className='mobile-menu' style={{
+          height: openMenu ? '30vh' : '0px',
+          opacity: openMenu ? "1" : "0",
+          pointerEvents: openMenu ? "auto" : "none",
+        }}>
+          <nav>
+            <ul>
               {
                 links && links.map((link, index) => {
                   return (
-                    <a
-                      href={link.id}
-                      onMouseOver={() => setHoverIndex(index)}
-                      onMouseLeave={() => setHoverIndex(null)}
-                      className='list-icon'
-                      key={index}
-                      style={{
-                        color: (() => {
-                          if (sticky) {
-                            return hoverIndex === index || activeSection === link.name.toLowerCase()
-                              ? "#14b789"
-                              : "#484848";
-                          } else {
-                            return activeSection === link.name.toLowerCase() || hoverIndex === index ? "#14b789" : "white";
-                          }
-                        })()
-                      }}>
-                      {link.name}
-                    </a>
+                    <li key={index}>
+                      <a
+                        onMouseOver={() => setHoverIndex(index)}
+                        onMouseLeave={() => setHoverIndex(null)}
+                        onClick={() => setOpenMenu(false)}
+                        href={link.id} style={{
+                          color: (activeSection === link.name.toLowerCase() || hoverIndex === index)
+                            ? '#14b789' : '#484848'
+                        }}>{link.name}</a>
+                    </li>
                   )
                 })
               }
             </ul>
           </nav>
         </div>
-        <div className='nav-right'>
-          <div className='phone-btn' style={{ backgroundColor: sticky ? '#14b789' : 'white', color: sticky ? 'white' : '#484848' }}><PhoneCall size={15} strokeWidth={1.5} /></div>
-          <a
-            className='phone-number'
-            onMouseOver={() => setBtnNumberHover(true)}
-            onMouseLeave={() => setBtnNumberHover(false)}
-            style={{
-              backgroundColor: sticky && (btnNumerHover ? '#14b789' : ''),
-              color: sticky && (btnNumerHover ? 'white' : '#14b789'),
-              borderColor: sticky && '#14b789'
-            }}>
-            0312-3274630
-          </a>
-        </div>
+
+
       </section>
 
       <main className='main-content'>

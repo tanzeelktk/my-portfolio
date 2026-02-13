@@ -49,8 +49,8 @@ const HeroSection = () => {
 
                         <h2 className="hero-greeting">Hello Friend! I am {data?.name}</h2>
                     </div>
-                    <h1 className="hero-title" style={{ fontSize: '36px' }}>{data?.title}</h1>
-                    <h2 className="hero-title">{data?.subtitle}</h2>
+                    <h1 className="hero-title">{data?.title}</h1>
+                    <h2 className="hero-subtitle">{data?.subtitle}</h2>
 
                     <a className="hero-btn" href={data?.buttonLink}>{data?.buttonText}</a>
                 </div>

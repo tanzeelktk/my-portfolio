@@ -15,14 +15,21 @@
 
 .services-main-heading {
   background-color: #14b789;
-  width: 70%;
+  width: 50%;
   color: white;
   border-radius: 10px;
+  padding: 10px 20px 10px 0;
+  margin: 10px auto 10px 20px
+}
+
+.services-main-heading h2{
+  font-size: 2rem;
+  
 }
 
 .services-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 50px;
   padding: 0 50px;
 }
@@ -54,12 +61,14 @@
   align-items: center;
 }
 
+
 .service-card-title {
   text-align: left;
+  font-size: 1.5rem;
 }
 
 .service-card-description {
-  font-size: 12px;
+  font-size: 1rem;
   text-align: left;
 }
 
@@ -81,7 +90,7 @@
   transform: rotate(-45deg);
   border: 1px solid #ccc;
   border-radius: 10px;
-  padding: 50px 40px;
+  padding:  3vw;
   position: absolute;
   right: -30px;
   bottom: -30px;
@@ -103,7 +112,7 @@
   color: white;
   padding: 10px 20px;
   border-radius: 30px;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 500;
   position: relative;
   overflow: hidden;
@@ -145,3 +154,14 @@
 .service-card-button:focus{
   outline: none;
 }
+
+@media (max-width:992px) {
+ .services-cards{
+  grid-template-columns: 1fr;
+ }
+ .service-card-header{
+  flex-direction: column;
+  align-items: flex-start;
+ }
+}
+

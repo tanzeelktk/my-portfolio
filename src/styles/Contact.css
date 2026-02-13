@@ -16,10 +16,14 @@
 .contact-header{
     background-color: #14b789;
     width: 50%;
-    color: white;
-    padding: 20px 0;
+    padding: 10px 0;
     border-radius: 10px;
     margin: 0 auto 0 20px;
+}
+
+.contact-header h2{
+    font-size: 2rem;
+    color: white;
 }
 
 .contact-content{
@@ -40,6 +44,11 @@
 
 .contact-info div label{
     font-weight: 600;
+    font-size: 1rem;
+}
+
+.contact-info div p{
+    font-size: 1rem;
 }
 
 .social-links{
@@ -118,4 +127,15 @@
 }
 .btn-send:hover{
     background-color: #4c5593;
+}
+
+@media (max-width:700px) {
+    .contact-content{
+        flex-direction: column;
+        gap:20px
+    }
+
+    .contact-form form div{
+        flex-direction: column;
+    }
 }
